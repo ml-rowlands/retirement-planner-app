@@ -1,0 +1,90 @@
+# 2026 Federal Tax Configuration
+# Source: IRS Revenue Procedure 2025-32 (Tax Foundation, Jan 2026),
+#         One Big Beautiful Bill Act (OBBBA, July 2025) — TCJA made permanent.
+# Re-verify and add a new file each tax year.
+
+year: 2026
+
+# A.1 Federal ordinary income brackets
+# Format: list of [rate, income_above] — final bracket has no upper limit
+brackets:
+  single:
+    - [0.10, 0]
+    - [0.12, 12400]
+    - [0.22, 50400]
+    - [0.24, 105700]
+    - [0.32, 201775]
+    - [0.35, 256225]
+    - [0.37, 640600]
+  married_joint:
+    - [0.10, 0]
+    - [0.12, 24800]
+    - [0.22, 100800]
+    - [0.24, 211400]
+    - [0.32, 403550]
+    - [0.35, 512450]
+    - [0.37, 768700]
+  head_of_household:
+    - [0.10, 0]
+    - [0.12, 17700]
+    - [0.22, 67450]
+    - [0.24, 105700]
+    - [0.32, 201775]
+    - [0.35, 256200]
+    - [0.37, 640600]
+
+# A.2 Standard deduction
+standard_deduction:
+  single: 16100
+  married_joint: 32200
+  head_of_household: 24150
+
+# Additional standard deduction for age 65+
+additional_standard_deduction_65:
+  single: 2050       # per person
+  married_joint: 1650  # per qualifying spouse
+
+# OBBBA temporary senior deduction (tax years 2025–2028 only)
+obbba_senior_deduction:
+  amount_per_taxpayer: 6000
+  valid_years: [2025, 2026, 2027, 2028]
+  phaseout_rate: 0.06          # 6% reduction per dollar above threshold
+  phaseout_threshold_single: 75000
+  phaseout_threshold_mfj: 150000
+  age_minimum: 65
+
+# A.3 Long-term capital gains brackets (by total taxable income)
+# Gains stack on top of ordinary taxable income
+ltcg_brackets:
+  single:
+    - [0.00, 0]
+    - [0.15, 49450]
+    - [0.20, 545500]
+  married_joint:
+    - [0.00, 0]
+    - [0.15, 98900]
+    - [0.20, 613700]
+  head_of_household:
+    - [0.00, 0]
+    - [0.15, 66200]
+    - [0.20, 579600]
+
+# A.4 Social Security taxation thresholds (NOT inflation-indexed)
+ss_taxation:
+  single:
+    lower_threshold: 25000
+    upper_threshold: 34000
+  head_of_household:
+    lower_threshold: 25000
+    upper_threshold: 34000
+  married_joint:
+    lower_threshold: 32000
+    upper_threshold: 44000
+
+# A.6 AMT (informational; affects high-income scenarios)
+amt:
+  exemption_single: 90100
+  exemption_mfj: 140200
+  rate_low: 0.26
+  rate_high: 0.28
+  high_rate_threshold: 244500

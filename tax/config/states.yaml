@@ -1,0 +1,264 @@
+# State income tax configuration
+# Format per state:
+#   no_income_tax: bool
+#   flat_rate: float (if simple flat rate)
+#   brackets: list of [rate, income_above] (if progressive)
+#   standard_deduction: float
+#   taxes_social_security: bool
+#   taxes_pension_income: bool
+#   taxes_retirement_distributions: bool  (Traditional IRA/401k withdrawals)
+#   retirement_income_exclusion: float    (amount of retirement income excluded)
+#   notes: str
+
+# A.7 No broad income tax states
+AK:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+FL:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+NV:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+SD:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+TN:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+TX:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+WY:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+
+WA:
+  no_income_tax: false
+  # WA taxes certain capital gains (7% on gains over $262k, as of 2024)
+  # Not modeling WA cap gains tax here; treat as effectively no income tax on ordinary income
+  flat_rate: 0.00
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+  notes: "WA taxes some capital gains; ordinary income is not taxed."
+
+NH:
+  no_income_tax: false
+  flat_rate: 0.00
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+  notes: "NH phasing out interest/dividends tax; ordinary income not broadly taxed."
+
+# Common states with retirement income considerations
+CA:
+  no_income_tax: false
+  brackets:
+    - [0.01, 0]
+    - [0.02, 10412]
+    - [0.04, 24684]
+    - [0.06, 38959]
+    - [0.08, 54081]
+    - [0.093, 68350]
+    - [0.103, 349137]
+    - [0.113, 418961]
+    - [0.123, 698274]
+    - [0.133, 1000000]
+  standard_deduction: 4803
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+AZ:
+  no_income_tax: false
+  flat_rate: 0.025
+  standard_deduction: 13850
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 2500
+
+CO:
+  no_income_tax: false
+  flat_rate: 0.044
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 24000
+  notes: "CO excludes up to $24k of pension/retirement income for those 65+."
+
+GA:
+  no_income_tax: false
+  flat_rate: 0.055
+  standard_deduction: 5400
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 65000
+  notes: "GA excludes up to $65k of retirement income per person (age 65+)."
+
+IL:
+  no_income_tax: false
+  flat_rate: 0.0495
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+  notes: "IL exempts all retirement income including pensions and IRA distributions."
+
+MA:
+  no_income_tax: false
+  flat_rate: 0.05
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+MI:
+  no_income_tax: false
+  flat_rate: 0.0425
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 54404
+  notes: "MI exclusion amount varies by birth year and age."
+
+MN:
+  no_income_tax: false
+  brackets:
+    - [0.0535, 0]
+    - [0.068, 31690]
+    - [0.0785, 104090]
+    - [0.0985, 193240]
+  standard_deduction: 27650
+  taxes_social_security: true
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+NC:
+  no_income_tax: false
+  flat_rate: 0.0475
+  standard_deduction: 10750
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+NJ:
+  no_income_tax: false
+  brackets:
+    - [0.014, 0]
+    - [0.0175, 20000]
+    - [0.035, 35000]
+    - [0.05525, 40000]
+    - [0.0637, 75000]
+    - [0.0897, 500000]
+    - [0.1075, 1000000]
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 100000
+  notes: "NJ excludes up to $100k of retirement income for income below threshold."
+
+NY:
+  no_income_tax: false
+  brackets:
+    - [0.04, 0]
+    - [0.045, 17150]
+    - [0.0525, 23600]
+    - [0.0585, 27900]
+    - [0.0625, 161550]
+    - [0.0685, 323200]
+    - [0.0965, 2155350]
+    - [0.103, 5000000]
+    - [0.109, 25000000]
+  standard_deduction: 8000
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 20000
+  notes: "NY excludes up to $20k of pension/retirement income for those 59.5+."
+
+OH:
+  no_income_tax: false
+  brackets:
+    - [0.00, 0]
+    - [0.02765, 26050]
+    - [0.03226, 92150]
+    - [0.03688, 115300]
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+OR:
+  no_income_tax: false
+  brackets:
+    - [0.0475, 0]
+    - [0.0675, 18400]
+    - [0.0875, 46200]
+    - [0.099, 250000]
+  standard_deduction: 2270
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 0
+
+PA:
+  no_income_tax: false
+  flat_rate: 0.0307
+  standard_deduction: 0
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+  notes: "PA does not tax most retirement income including SS, pensions, IRA distributions."
+
+VA:
+  no_income_tax: false
+  brackets:
+    - [0.02, 0]
+    - [0.03, 3000]
+    - [0.05, 5000]
+    - [0.0575, 17000]
+  standard_deduction: 8000
+  taxes_social_security: false
+  taxes_pension_income: true
+  taxes_retirement_distributions: true
+  retirement_income_exclusion: 12000
+  notes: "VA excludes up to $12k of retirement income for those 65+."
+
+# Default fallback — user supplies effective rate
+none:
+  no_income_tax: true
+  taxes_social_security: false
+  taxes_pension_income: false
+  taxes_retirement_distributions: false
+  notes: "No state selected. No state income tax applied."
